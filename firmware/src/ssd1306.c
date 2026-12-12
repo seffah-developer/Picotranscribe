@@ -1,0 +1,151 @@
+#include "ssd1306.h"
+#include "config.h"
+#include <string.h>
+#include "hardware/i2c.h"
+#include "hardware/gpio.h"
+#include "pico/stdlib.h"
+
+static uint8_t addr = OLED_I2C_ADDR;
+static uint8_t found[8];
+static int n_found;
+
+static uint8_t PIX[OLED_W * OLED_H / 8];
+
+// Classic 5x7 font, ASCII 0x20..0x5A, column-major, LSB = top row.
+static const uint8_t font5x7[][5] = {
+    {0x00,0x00,0x00,0x00,0x00},{0x00,0x00,0x5F,0x00,0x00},{0x00,0x07,0x00,0x07,0x00},{0x14,0x7F,0x14,0x7F,0x14},
+    {0x24,0x2A,0x7F,0x2A,0x12},{0x23,0x13,0x08,0x64,0x62},{0x36,0x49,0x55,0x22,0x50},{0x00,0x05,0x03,0x00,0x00},
+    {0x00,0x1C,0x22,0x41,0x00},{0x00,0x41,0x22,0x1C,0x00},{0x08,0x2A,0x1C,0x2A,0x08},{0x08,0x08,0x3E,0x08,0x08},
+    {0x00,0x50,0x30,0x00,0x00},{0x08,0x08,0x08,0x08,0x08},{0x00,0x60,0x60,0x00,0x00},{0x20,0x10,0x08,0x04,0x02},
+    {0x3E,0x51,0x49,0x45,0x3E},{0x00,0x42,0x7F,0x40,0x00},{0x42,0x61,0x51,0x49,0x46},{0x21,0x41,0x45,0x4B,0x31},
+    {0x18,0x14,0x12,0x7F,0x10},{0x27,0x45,0x45,0x45,0x39},{0x3C,0x4A,0x49,0x49,0x30},{0x01,0x71,0x09,0x05,0x03},
+    {0x36,0x49,0x49,0x49,0x36},{0x06,0x49,0x49,0x29,0x1E},{0x00,0x36,0x36,0x00,0x00},{0x00,0x56,0x36,0x00,0x00},
+    {0x08,0x14,0x22,0x41,0x00},{0x14,0x14,0x14,0x14,0x14},{0x00,0x41,0x22,0x14,0x08},{0x02,0x01,0x51,0x09,0x06},
+    {0x32,0x49,0x79,0x41,0x3E},{0x7E,0x11,0x11,0x11,0x7E},{0x7F,0x49,0x49,0x49,0x36},{0x3E,0x41,0x41,0x41,0x22},
+    {0x7F,0x41,0x41,0x22,0x1C},{0x7F,0x49,0x49,0x49,0x41},{0x7F,0x09,0x09,0x01,0x01},{0x3E,0x41,0x41,0x51,0x32},
+    {0x7F,0x08,0x08,0x08,0x7F},{0x00,0x41,0x7F,0x41,0x00},{0x20,0x40,0x41,0x3F,0x01},{0x7F,0x08,0x14,0x22,0x41},
+    {0x7F,0x40,0x40,0x40,0x40},{0x7F,0x02,0x04,0x02,0x7F},{0x7F,0x04,0x08,0x10,0x7F},{0x3E,0x41,0x41,0x41,0x3E},
+    {0x7F,0x09,0x09,0x09,0x06},{0x3E,0x41,0x51,0x21,0x5E},{0x7F,0x09,0x19,0x29,0x46},{0x46,0x49,0x49,0x49,0x31},
+    {0x01,0x01,0x7F,0x01,0x01},{0x3F,0x40,0x40,0x40,0x3F},{0x1F,0x20,0x40,0x20,0x1F},{0x7F,0x20,0x18,0x20,0x7F},
+    {0x63,0x14,0x08,0x14,0x63},{0x03,0x04,0x78,0x04,0x03},{0x61,0x51,0x49,0x45,0x43},
+};
+
+static bool cmd(uint8_t c) {
+    uint8_t buf[2] = {0x00, c};
+    return i2c_write_timeout_us(OLED_I2C, addr, buf, 2, false, 5000) == 2;   // never hang the display core
+}
+
+static bool probe(uint8_t a) {
+    uint8_t dummy;
+    return i2c_read_timeout_us(OLED_I2C, a, &dummy, 1, false, 2000) == 1;   // timeout: a miswired bus cannot hang the display core
+}
+
+static bool bus_started;
+
+// I2C bus recovery. If the Pico is reset (e.g. an SWD flash) in the middle of a transfer, the
+// display can be left holding SDA low and will ignore everything until it loses power. Clocking
+// SCL up to 9 times lets it finish the byte it was sending; a STOP condition then frees the bus.
+static void bus_recover(void) {
+    gpio_init(OLED_PIN_SDA);
+    gpio_init(OLED_PIN_SCL);
+    gpio_pull_up(OLED_PIN_SDA);
+    gpio_pull_up(OLED_PIN_SCL);
+    gpio_set_dir(OLED_PIN_SDA, GPIO_IN);
+    gpio_set_dir(OLED_PIN_SCL, GPIO_IN);              // released = pulled high
+    sleep_us(10);
+    for (int i = 0; i < 9 && !gpio_get(OLED_PIN_SDA); i++) {
+        gpio_put(OLED_PIN_SCL, 0); gpio_set_dir(OLED_PIN_SCL, GPIO_OUT); sleep_us(5);
+        gpio_set_dir(OLED_PIN_SCL, GPIO_IN); sleep_us(5);
+    }
+    // STOP: SDA low -> high while SCL is high
+    gpio_put(OLED_PIN_SDA, 0); gpio_set_dir(OLED_PIN_SDA, GPIO_OUT); sleep_us(5);
+    gpio_set_dir(OLED_PIN_SDA, GPIO_IN); sleep_us(5);
+}
+
+bool oled_init(void) {
+    if (!bus_started) {
+        bus_recover();
+        i2c_init(OLED_I2C, OLED_I2C_HZ);
+        gpio_set_function(OLED_PIN_SDA, GPIO_FUNC_I2C);
+        gpio_set_function(OLED_PIN_SCL, GPIO_FUNC_I2C);
+        gpio_pull_up(OLED_PIN_SDA);
+        gpio_pull_up(OLED_PIN_SCL);
+        bus_started = true;
+        sleep_ms(150);                      // let the panel power up before the first command
+    }
+
+    // Scan the bus (diagnostics) and pick the display address: 0x3C or 0x3D.
+    n_found = 0;
+    for (uint8_t a = 0x08; a < 0x78 && n_found < (int)sizeof found; a++)
+        if (probe(a)) found[n_found++] = a;
+    if (probe(OLED_I2C_ADDR))      addr = OLED_I2C_ADDR;
+    else if (probe(0x3C))          addr = 0x3C;
+    else if (probe(0x3D))          addr = 0x3D;
+    else { bus_started = false; return false; }      // next retry runs bus recovery again
+
+    static const uint8_t init_seq[] = {
+        0xAE, 0xD5, 0x80, 0xA8, 0x3F, 0xD3, 0x00, 0x40,
+#if OLED_SH1106
+        0xAD, 0x8B,                         // SH1106: DC-DC on
+#else
+        0x8D, 0x14,                         // SSD1306: charge pump on
+        0x20, 0x02,                         // page addressing mode (same as SH1106)
+#endif
+        0xA1, 0xC8, 0xDA, 0x12, 0x81, 0xCF, 0xD9, 0xF1, 0xDB, 0x40,
+        0xA4, 0xA6, 0xAF,
+    };
+    for (unsigned i = 0; i < sizeof init_seq; i++)
+        if (!cmd(init_seq[i])) { bus_started = false; return false; }
+    oled_clear();
+    return oled_flush();
+}
+
+int oled_addr(void) { return addr; }
+
+int oled_bus_devices(const uint8_t **list) { *list = found; return n_found; }
+
+void oled_clear(void) { memset(PIX, 0, OLED_W * OLED_H / 8); }
+
+void oled_pixel(int x, int y, bool on) {
+    if (x < 0 || x >= OLED_W || y < 0 || y >= OLED_H) return;
+    uint8_t *b = &PIX[x + (y / 8) * OLED_W];
+    if (on) *b |= (uint8_t)(1u << (y & 7));
+    else    *b &= (uint8_t)~(1u << (y & 7));
+}
+
+void oled_hline(int x0, int x1, int y) {
+    for (int x = x0; x <= x1; x++) oled_pixel(x, y, true);
+}
+
+static void draw_char(int x, int y, char ch, int scale) {
+    if (ch >= 'a' && ch <= 'z') ch = (char)(ch - 32);
+    if (ch < 0x20 || ch > 0x5A) ch = '?';
+    const uint8_t *g = font5x7[ch - 0x20];
+    for (int col = 0; col < 5; col++)
+        for (int row = 0; row < 7; row++)
+            if (g[col] & (1u << row))
+                for (int dx = 0; dx < scale; dx++)
+                    for (int dy = 0; dy < scale; dy++)
+                        oled_pixel(x + col * scale + dx, y + row * scale + dy, true);
+}
+
+void oled_text(int x, int y, const char *s, int scale) {
+    for (; *s; s++, x += 6 * scale) draw_char(x, y, *s, scale);
+}
+
+bool oled_flush(void) {
+    // Page-by-page writes work on both SSD1306 and SH1106 (132-column RAM, set OLED_COL_OFFSET 2).
+    static uint8_t line[1 + OLED_W];
+    line[0] = 0x40;
+    for (int page = 0; page < OLED_H / 8; page++) {
+        bool ok = cmd((uint8_t)(0xB0 | page)) &&
+                  cmd((uint8_t)(0x00 | (OLED_COL_OFFSET & 0x0F))) &&
+                  cmd((uint8_t)(0x10 | (OLED_COL_OFFSET >> 4)));
+        memcpy(line + 1, PIX + page * OLED_W, OLED_W);
+        if (!ok || i2c_write_timeout_us(OLED_I2C, addr, line, sizeof line, false, 20000) != (int)sizeof line) {
+            bus_started = false;       // next oled_init() runs bus recovery and re-initialises the panel
+            return false;
+        }
+    }
+    return true;
+}

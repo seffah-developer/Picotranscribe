@@ -1,0 +1,49 @@
+{
+  "n_frames": 6933,
+  "n_tones": 57,
+  "rpa": 0.8923076923076922,
+  "rca": 0.8923076923076922,
+  "voicing_recall": 0.8923076923076922,
+  "voicing_false_alarm": 0.046470846120122755,
+  "onset_latency_ms": {
+    "mean": 47.25761818181818,
+    "p50": 35.436,
+    "p95": 73.42019999999998,
+    "detected": 55
+  },
+  "compute_us_all_frames": {
+    "mean": 3500.1859224001155,
+    "p50": 3801.0,
+    "p95": 3844.0,
+    "p99": 3853.0,
+    "max": 3904.0
+  },
+  "compute_us_gated_on": {
+    "mean": 3644.991406603347,
+    "p95": 3844.0
+  },
+  "frames_skipped_by_gate": 0.043271311120726956,
+  "overruns": 0,
+  "by_register": {
+    "low (<200 Hz)": {
+      "n": 16,
+      "rpa": 0.6163461538461539,
+      "rca": 0.6163461538461539,
+      "onset_latency_ms": 95.53949999999999
+    },
+    "mid (200-800 Hz)": {
+      "n": 24,
+      "rpa": 1.0,
+      "rca": 1.0,
+      "onset_latency_ms": 33.9155
+    },
+    "high (>800 Hz)": {
+      "n": 17,
+      "rpa": 1.0,
+      "rca": 1.0,
+      "onset_latency_ms": 26.332
+    }
+  },
+  "latency_budget_note": "onset latency = acoustic + window buffering (~32-42 ms) + compute",
+  "firmware_mode": "mode=0 (yin-direct)"
+}

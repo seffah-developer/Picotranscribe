@@ -1,0 +1,57 @@
+; I2S receiver (Pico is clock master) for an INMP441 with L/R tied to GND.
+;
+; Side-set pins: bit0 = BCLK, bit1 = WS (WS must be BCLK pin + 1).
+; IN pin base   : SD.
+; Two PIO cycles per BCLK period -> PIO clock = 2 * 64 * Fs (2.048 MHz at 16 kHz).
+;
+; Standard I2S: WS changes on a BCLK falling edge and the sample MSB appears one
+; BCLK later. We therefore sample left-slot rising edges 1..31 plus right-slot
+; edge 0, giving one 32-bit word per frame with the 24-bit left sample
+; left-justified (bits 31..8). The right slot (unused) is clocked but ignored.
+; Autopush at 32 bits, shift left.
+
+.program i2s_in
+.side_set 2
+
+.wrap_target
+    set x, 29           side 0b00   ; L e0 low  (WS falls)
+    nop                 side 0b01   ; L e0 high (previous right LSB, ignored)
+    nop                 side 0b00   ; L e1 low
+left_bits:
+    in pins, 1          side 0b01   ; L e1..e30 high: sample
+    jmp x-- left_bits   side 0b00   ; next edge low
+    in pins, 1          side 0b01   ; L e31 high: sample
+    set x, 29           side 0b10   ; R e0 low  (WS rises)
+    in pins, 1          side 0b11   ; R e0 high: sample (32nd bit, autopush)
+    nop                 side 0b10   ; R e1 low
+right_bits:
+    nop                 side 0b11   ; R e1..e30 high (ignored)
+    jmp x-- right_bits  side 0b10
+    nop                 side 0b11   ; R e31 high
+.wrap
+
+% c-sdk {
+#include "hardware/clocks.h"
+#include "hardware/gpio.h"
+
+static inline void i2s_in_program_init(PIO pio, uint sm, uint offset,
+                                       uint pin_sd, uint pin_bclk, uint sample_rate) {
+    pio_sm_config c = i2s_in_program_get_default_config(offset);
+    sm_config_set_in_pins(&c, pin_sd);
+    sm_config_set_sideset_pins(&c, pin_bclk);
+    sm_config_set_in_shift(&c, false /*shift left*/, true /*autopush*/, 32);
+    sm_config_set_fifo_join(&c, PIO_FIFO_JOIN_RX);
+
+    float pio_hz = 2.0f * 64.0f * (float)sample_rate;
+    sm_config_set_clkdiv(&c, (float)clock_get_hz(clk_sys) / pio_hz);
+
+    pio_gpio_init(pio, pin_bclk);
+    pio_gpio_init(pio, pin_bclk + 1);
+    pio_gpio_init(pio, pin_sd);
+    gpio_pull_down(pin_sd);                       // INMP441 tri-states unused bits
+    pio_sm_set_consecutive_pindirs(pio, sm, pin_bclk, 2, true);
+    pio_sm_set_consecutive_pindirs(pio, sm, pin_sd, 1, false);
+
+    pio_sm_init(pio, sm, offset, &c);
+}
+%}

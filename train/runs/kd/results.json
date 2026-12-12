@@ -1,0 +1,152 @@
+{
+  "int8_bytes": 65664,
+  "float_bytes": 205956,
+  "ops": [
+    "CONV_2D",
+    "FULLY_CONNECTED",
+    "RESHAPE"
+  ],
+  "params": 50573,
+  "macs": 140224,
+  "quant": {
+    "in_scale": 0.007843137718737125,
+    "in_zp": -128,
+    "out_scale": 0.520868182182312,
+    "out_zp": 97
+  },
+  "float_int8_agreement_2bins": 0.932314926504667,
+  "results": {
+    "all/YIN": {
+      "rpa": 0.8078100220835618,
+      "rca": 0.8389604422640838,
+      "voicing_recall": 0.8554601236086615,
+      "false_alarm": 0.010854986677158032,
+      "rpa_low": 0.7960414902624894,
+      "rpa_mid": 0.8117249360458034,
+      "rpa_high": 0.825125773993808,
+      "frames_voiced": 269884,
+      "frames_unvoiced": 55919
+    },
+    "all/NN float": {
+      "rpa": 0.9329378547820545,
+      "rca": 0.9439092350787746,
+      "voicing_recall": 0.9678158023447111,
+      "false_alarm": 0.007868524115238112,
+      "rpa_low": 0.9216412644651425,
+      "rpa_mid": 0.9412961383846997,
+      "rpa_high": 0.9130224458204335,
+      "frames_voiced": 269884,
+      "frames_unvoiced": 55919
+    },
+    "all/NN INT8": {
+      "rpa": 0.9317002860488209,
+      "rca": 0.9429050999688755,
+      "voicing_recall": 0.966581938907086,
+      "false_alarm": 0.00790429013394374,
+      "rpa_low": 0.9230054567692163,
+      "rpa_mid": 0.9396881471555609,
+      "rpa_high": 0.9040247678018576,
+      "frames_voiced": 269884,
+      "frames_unvoiced": 55919
+    },
+    "all/NN INT8, no refine": {
+      "rpa": 0.9362652102384729,
+      "rca": 0.9476849313038194,
+      "voicing_recall": 0.966581938907086,
+      "false_alarm": 0.00790429013394374,
+      "rpa_low": 0.9265688211496849,
+      "rpa_mid": 0.9445303934705811,
+      "rpa_high": 0.9105069659442725,
+      "frames_voiced": 269884,
+      "frames_unvoiced": 55919
+    },
+    "clean/YIN": {
+      "rpa": 0.9053014129819579,
+      "rca": 0.9375328917971582,
+      "voicing_recall": 0.9537777159936054,
+      "false_alarm": 0.1946731234866828,
+      "rpa_low": 0.9189429050389508,
+      "rpa_mid": 0.9029618956131924,
+      "rpa_high": 0.8709430104778942,
+      "frames_voiced": 100709,
+      "frames_unvoiced": 2065
+    },
+    "clean/NN float": {
+      "rpa": 0.9611554081561727,
+      "rca": 0.9692976794526805,
+      "voicing_recall": 0.9902789224399011,
+      "false_alarm": 0.09055690072639225,
+      "rpa_low": 0.9688722348223383,
+      "rpa_mid": 0.9603586295228946,
+      "rpa_high": 0.9375159723996933,
+      "frames_voiced": 100709,
+      "frames_unvoiced": 2065
+    },
+    "clean/NN INT8": {
+      "rpa": 0.9606192098025003,
+      "rca": 0.9685430299178822,
+      "voicing_recall": 0.9891171593402774,
+      "false_alarm": 0.0910411622276029,
+      "rpa_low": 0.9699240706044768,
+      "rpa_mid": 0.9598463016330452,
+      "rpa_high": 0.9306158957321748,
+      "frames_voiced": 100709,
+      "frames_unvoiced": 2065
+    },
+    "clean/NN INT8, no refine": {
+      "rpa": 0.9648392894378854,
+      "rca": 0.9728723351438302,
+      "voicing_recall": 0.9891171593402774,
+      "false_alarm": 0.0910411622276029,
+      "rpa_low": 0.9728166190053578,
+      "rpa_mid": 0.9644732628882485,
+      "rpa_high": 0.9367492972144135,
+      "frames_voiced": 100709,
+      "frames_unvoiced": 2065
+    },
+    "device-like/YIN": {
+      "rpa": 0.7497739027634107,
+      "rca": 0.7802807743460913,
+      "voicing_recall": 0.7969321708290232,
+      "false_alarm": 0.0038065881828647824,
+      "rpa_low": 0.727572378179421,
+      "rpa_mid": 0.7557019268580417,
+      "rpa_high": 0.7972131402771291,
+      "frames_voiced": 169175,
+      "frames_unvoiced": 53854
+    },
+    "device-like/NN float": {
+      "rpa": 0.9161400916211024,
+      "rca": 0.9287956258312399,
+      "voicing_recall": 0.9544436234668243,
+      "false_alarm": 0.004697886879340439,
+      "rpa_low": 0.8953286088373711,
+      "rpa_mid": 0.9295910342115612,
+      "rpa_high": 0.8981005760548031,
+      "frames_voiced": 169175,
+      "frames_unvoiced": 53854
+    },
+    "device-like/NN INT8": {
+      "rpa": 0.9144850007388798,
+      "rca": 0.9276429732525492,
+      "voicing_recall": 0.9531668390719669,
+      "false_alarm": 0.004716455602183682,
+      "rpa_low": 0.8968668168250654,
+      "rpa_mid": 0.9273102634683444,
+      "rpa_high": 0.8878250038922622,
+      "frames_voiced": 169175,
+      "frames_unvoiced": 53854
+    },
+    "device-like/NN INT8, no refine": {
+      "rpa": 0.9192552091029998,
+      "rca": 0.9326910004433279,
+      "voicing_recall": 0.9531668390719669,
+      "false_alarm": 0.004716455602183682,
+      "rpa_low": 0.9008038967935689,
+      "rpa_mid": 0.9322847031065671,
+      "rpa_high": 0.8945196948466448,
+      "frames_voiced": 169175,
+      "frames_unvoiced": 53854
+    }
+  }
+}

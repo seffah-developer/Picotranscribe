@@ -1,0 +1,19 @@
+# build output
+firmware/build/
+**/build/
+# python environments
+train_env/
+.venv/
+**/.venv/
+__pycache__/
+*.pyc
+# data and checkpoints
+train/data/
+train/data_*/
+*.npz
+*.keras
+*.tflite
+*.h5
+# misc
+*.wav
+.DS_Store

@@ -1,0 +1,58 @@
+{
+  "n_frames": 6986,
+  "n_tones": 57,
+  "rpa": 0.9967611336032389,
+  "rca": 0.9967611336032389,
+  "voicing_recall": 0.9967611336032389,
+  "voicing_false_alarm": 0.04597197898423818,
+  "onset_latency_ms": {
+    "mean": 34.97717543859649,
+    "p50": 36.527,
+    "p95": 57.484399999999994,
+    "detected": 57
+  },
+  "compute_us_all_frames": {
+    "mean": 1539.3300887489265,
+    "p50": 1696.0,
+    "p95": 1736.0,
+    "p99": 1737.0,
+    "max": 1738.0
+  },
+  "compute_us_gated_on": {
+    "mean": 1695.95544239338,
+    "p95": 1736.0
+  },
+  "frames_skipped_by_gate": 0.10048668766103636,
+  "overruns": 0,
+  "by_register": {
+    "low (<200 Hz)": {
+      "n": 16,
+      "rpa": 0.9884615384615385,
+      "rca": 0.9884615384615385,
+      "onset_latency_ms": 46.235
+    },
+    "mid (200-800 Hz)": {
+      "n": 24,
+      "rpa": 1.0,
+      "rca": 1.0,
+      "onset_latency_ms": 32.927166666666665
+    },
+    "high (>800 Hz)": {
+      "n": 17,
+      "rpa": 1.0,
+      "rca": 1.0,
+      "onset_latency_ms": 27.27570588235294
+    }
+  },
+  "latency_budget_note": "onset latency = acoustic + window buffering (~32-42 ms) + compute",
+  "firmware_mode": "mode=1 (yin-fft) | nn=ok model=31416 B arena_used=5108 B params=17725 macs=41440",
+  "stage_timing_line": "timing mode=1 frames=6292 | mean us: pre=59 front=1636 nn_feat=0 nn_invoke=0 nn_decode=0 total=1695",
+  "stage_timing_us": {
+    "pre": 59,
+    "front": 1636,
+    "nn_feat": 0,
+    "nn_invoke": 0,
+    "nn_decode": 0,
+    "total": 1695
+  }
+}

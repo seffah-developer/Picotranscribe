@@ -1,0 +1,328 @@
+{
+  "int8_bytes": 65664,
+  "float_bytes": 205956,
+  "ops": [
+    "CONV_2D",
+    "FULLY_CONNECTED",
+    "RESHAPE"
+  ],
+  "params": 50573,
+  "macs": 140224,
+  "quant": {
+    "in_scale": 0.007843137718737125,
+    "in_zp": -128,
+    "out_scale": 0.7100216150283813,
+    "out_zp": 93
+  },
+  "float_int8_agreement_2bins": 0.9912892146481156,
+  "results": {
+    "MDB all/YIN": {
+      "rpa": 0.8078100220835618,
+      "rca": 0.8389604422640838,
+      "voicing_recall": 0.8554601236086615,
+      "false_alarm": 0.010854986677158032,
+      "rpa_low": 0.7960414902624894,
+      "rpa_mid": 0.8117249360458034,
+      "rpa_high": 0.825125773993808,
+      "frames_voiced": 269884,
+      "frames_unvoiced": 55919
+    },
+    "MDB all/NN float": {
+      "rpa": 0.9478331431281588,
+      "rca": 0.9591454106208593,
+      "voicing_recall": 0.9811066976923419,
+      "false_alarm": 0.013608970117491372,
+      "rpa_low": 0.938587825759714,
+      "rpa_mid": 0.9539468875624315,
+      "rpa_high": 0.9373065015479877,
+      "frames_voiced": 269884,
+      "frames_unvoiced": 55919
+    },
+    "MDB all/NN INT8  (= firmware)": {
+      "rpa": 0.9467697232885239,
+      "rca": 0.9583710038386862,
+      "voicing_recall": 0.9810400023713892,
+      "false_alarm": 0.013805683220372324,
+      "rpa_low": 0.9378939693291937,
+      "rpa_mid": 0.9532647094652211,
+      "rpa_high": 0.9316950464396285,
+      "frames_voiced": 269884,
+      "frames_unvoiced": 55919
+    },
+    "MDB all/INT8, no rules": {
+      "rpa": 0.9467697232885239,
+      "rca": 0.9583710038386862,
+      "voicing_recall": 0.9810400023713892,
+      "false_alarm": 0.013805683220372324,
+      "rpa_low": 0.9378939693291937,
+      "rpa_mid": 0.9532647094652211,
+      "rpa_high": 0.9316950464396285,
+      "frames_voiced": 269884,
+      "frames_unvoiced": 55919
+    },
+    "MDB all/INT8 + octave chk": {
+      "rpa": 0.9251678498910643,
+      "rca": 0.9583710038386862,
+      "voicing_recall": 0.9810400023713892,
+      "false_alarm": 0.013805683220372324,
+      "rpa_low": 0.9338249129739392,
+      "rpa_mid": 0.9220124253867706,
+      "rpa_high": 0.9146188080495357,
+      "frames_voiced": 269884,
+      "frames_unvoiced": 55919
+    },
+    "MDB all/INT8 + voicing gate": {
+      "rpa": 0.8952364719657334,
+      "rca": 0.9032510263668836,
+      "voicing_recall": 0.9133405463087845,
+      "false_alarm": 0.003916379048266242,
+      "rpa_low": 0.8787985699501364,
+      "rpa_mid": 0.9022292605676696,
+      "rpa_high": 0.9073142414860681,
+      "frames_voiced": 269884,
+      "frames_unvoiced": 55919
+    },
+    "MDB all/INT8 + both rules": {
+      "rpa": 0.8736345985682737,
+      "rca": 0.9032510263668836,
+      "voicing_recall": 0.9133405463087845,
+      "false_alarm": 0.003916379048266242,
+      "rpa_low": 0.8747295135948819,
+      "rpa_mid": 0.8709769764892191,
+      "rpa_high": 0.8902380030959752,
+      "frames_voiced": 269884,
+      "frames_unvoiced": 55919
+    },
+    "MDB clean/YIN": {
+      "rpa": 0.9053014129819579,
+      "rca": 0.9375328917971582,
+      "voicing_recall": 0.9537777159936054,
+      "false_alarm": 0.1946731234866828,
+      "rpa_low": 0.9189429050389508,
+      "rpa_mid": 0.9029618956131924,
+      "rpa_high": 0.8709430104778942,
+      "frames_voiced": 100709,
+      "frames_unvoiced": 2065
+    },
+    "MDB clean/NN float": {
+      "rpa": 0.9719190936261903,
+      "rca": 0.9792669969913315,
+      "voicing_recall": 0.998311968145846,
+      "false_alarm": 0.09927360774818401,
+      "rpa_low": 0.9770568320021037,
+      "rpa_mid": 0.9706051873198848,
+      "rpa_high": 0.962432915921288,
+      "frames_voiced": 100709,
+      "frames_unvoiced": 2065
+    },
+    "MDB clean/NN INT8  (= firmware)": {
+      "rpa": 0.9718396568330536,
+      "rca": 0.9791279826033423,
+      "voicing_recall": 0.9982523905509935,
+      "false_alarm": 0.09782082324455206,
+      "rpa_low": 0.9773526608158302,
+      "rpa_mid": 0.9709253922510407,
+      "rpa_high": 0.9577050856120624,
+      "frames_voiced": 100709,
+      "frames_unvoiced": 2065
+    },
+    "MDB clean/INT8, no rules": {
+      "rpa": 0.9718396568330536,
+      "rca": 0.9791279826033423,
+      "voicing_recall": 0.9982523905509935,
+      "false_alarm": 0.09782082324455206,
+      "rpa_low": 0.9773526608158302,
+      "rpa_mid": 0.9709253922510407,
+      "rpa_high": 0.9577050856120624,
+      "frames_voiced": 100709,
+      "frames_unvoiced": 2065
+    },
+    "MDB clean/INT8 + octave chk": {
+      "rpa": 0.9477107309177929,
+      "rca": 0.9791279826033423,
+      "voicing_recall": 0.9982523905509935,
+      "false_alarm": 0.09782082324455206,
+      "rpa_low": 0.9745258521513329,
+      "rpa_mid": 0.9366314441242395,
+      "rpa_high": 0.9318936877076412,
+      "frames_voiced": 100709,
+      "frames_unvoiced": 2065
+    },
+    "MDB clean/INT8 + voicing gate": {
+      "rpa": 0.959735475478855,
+      "rca": 0.9661499965246403,
+      "voicing_recall": 0.9761093844641492,
+      "false_alarm": 0.05569007263922518,
+      "rpa_low": 0.9589455346284061,
+      "rpa_mid": 0.9609510086455332,
+      "rpa_high": 0.9531050345003833,
+      "frames_voiced": 100709,
+      "frames_unvoiced": 2065
+    },
+    "MDB clean/INT8 + both rules": {
+      "rpa": 0.9356065495635941,
+      "rca": 0.9661499965246403,
+      "voicing_recall": 0.9761093844641492,
+      "false_alarm": 0.05569007263922518,
+      "rpa_low": 0.9561187259639089,
+      "rpa_mid": 0.926657060518732,
+      "rpa_high": 0.9272936365959622,
+      "frames_voiced": 100709,
+      "frames_unvoiced": 2065
+    },
+    "MDB device-like/YIN": {
+      "rpa": 0.7497739027634107,
+      "rca": 0.7802807743460913,
+      "voicing_recall": 0.7969321708290232,
+      "false_alarm": 0.0038065881828647824,
+      "rpa_low": 0.727572378179421,
+      "rpa_mid": 0.7557019268580417,
+      "rpa_high": 0.7972131402771291,
+      "frames_voiced": 169175,
+      "frames_unvoiced": 53854
+    },
+    "MDB device-like/NN float": {
+      "rpa": 0.9334949017289789,
+      "rca": 0.9471671346239101,
+      "voicing_recall": 0.970864489434018,
+      "false_alarm": 0.01032420990084302,
+      "rpa_low": 0.9171565126627479,
+      "rpa_mid": 0.9437180495477782,
+      "rpa_high": 0.9219990658570761,
+      "frames_voiced": 169175,
+      "frames_unvoiced": 53854
+    },
+    "MDB device-like/NN INT8  (= firmware)": {
+      "rpa": 0.9318457218856214,
+      "rca": 0.9460144820452194,
+      "voicing_recall": 0.970793556967637,
+      "false_alarm": 0.01058417202064842,
+      "rpa_low": 0.9159112966727097,
+      "rpa_mid": 0.9424203696421549,
+      "rpa_high": 0.9158492916082828,
+      "frames_voiced": 169175,
+      "frames_unvoiced": 53854
+    },
+    "MDB device-like/INT8, no rules": {
+      "rpa": 0.9318457218856214,
+      "rca": 0.9460144820452194,
+      "voicing_recall": 0.970793556967637,
+      "false_alarm": 0.01058417202064842,
+      "rpa_low": 0.9159112966727097,
+      "rpa_mid": 0.9424203696421549,
+      "rpa_high": 0.9158492916082828,
+      "frames_voiced": 169175,
+      "frames_unvoiced": 53854
+    },
+    "MDB device-like/INT8 + octave chk": {
+      "rpa": 0.9117481897443476,
+      "rca": 0.9460144820452194,
+      "voicing_recall": 0.970793556967637,
+      "false_alarm": 0.01058417202064842,
+      "rpa_low": 0.9111501767107986,
+      "rpa_mid": 0.9130357845064884,
+      "rpa_high": 0.9040946598162852,
+      "frames_voiced": 169175,
+      "frames_unvoiced": 53854
+    },
+    "MDB device-like/INT8 + voicing gate": {
+      "rpa": 0.8568405497266145,
+      "rca": 0.8658075956849416,
+      "voicing_recall": 0.8759745825328802,
+      "false_alarm": 0.0019311471756972556,
+      "rpa_low": 0.8341482173268142,
+      "rpa_mid": 0.8661718442784113,
+      "rpa_high": 0.879417717577456,
+      "frames_voiced": 169175,
+      "frames_unvoiced": 53854
+    },
+    "MDB device-like/INT8 + both rules": {
+      "rpa": 0.8367430175853406,
+      "rca": 0.8658075956849416,
+      "voicing_recall": 0.8759745825328802,
+      "false_alarm": 0.0019311471756972556,
+      "rpa_low": 0.8293870973649032,
+      "rpa_mid": 0.8367872591427448,
+      "rpa_high": 0.8676630857854585,
+      "frames_voiced": 169175,
+      "frames_unvoiced": 53854
+    },
+    "synth tones+noise/YIN": {
+      "rpa": 0.7996824335617583,
+      "rca": 0.8053652014039779,
+      "voicing_recall": 0.8120508106301186,
+      "false_alarm": 0.0,
+      "rpa_low": 0.7241576242147344,
+      "rpa_mid": 0.7884151246983105,
+      "rpa_high": 0.8914662084765178,
+      "frames_voiced": 11966,
+      "frames_unvoiced": 7497
+    },
+    "synth tones+noise/NN float": {
+      "rpa": 0.7826341300350994,
+      "rca": 0.9203576800935985,
+      "voicing_recall": 0.9961557746949691,
+      "false_alarm": 0.03721488595438175,
+      "rpa_low": 0.9069103369503141,
+      "rpa_mid": 0.9676186645213194,
+      "rpa_high": 0.39461626575028635,
+      "frames_voiced": 11966,
+      "frames_unvoiced": 7497
+    },
+    "synth tones+noise/NN INT8  (= firmware)": {
+      "rpa": 0.771352164465987,
+      "rca": 0.9130870800601705,
+      "voicing_recall": 0.9959886344643155,
+      "false_alarm": 0.038948912898492734,
+      "rpa_low": 0.8977727013135351,
+      "rpa_mid": 0.9537409493161706,
+      "rpa_high": 0.3848797250859107,
+      "frames_voiced": 11966,
+      "frames_unvoiced": 7497
+    },
+    "synth tones+noise/INT8, no rules": {
+      "rpa": 0.771352164465987,
+      "rca": 0.9130870800601705,
+      "voicing_recall": 0.9959886344643155,
+      "false_alarm": 0.038948912898492734,
+      "rpa_low": 0.8977727013135351,
+      "rpa_mid": 0.9537409493161706,
+      "rpa_high": 0.3848797250859107,
+      "frames_voiced": 11966,
+      "frames_unvoiced": 7497
+    },
+    "synth tones+noise/INT8 + octave chk": {
+      "rpa": 0.8829182684272104,
+      "rca": 0.9130870800601705,
+      "voicing_recall": 0.9959886344643155,
+      "false_alarm": 0.038948912898492734,
+      "rpa_low": 0.9006282124500286,
+      "rpa_mid": 0.9623893805309734,
+      "rpa_high": 0.7520045819014891,
+      "frames_voiced": 11966,
+      "frames_unvoiced": 7497
+    },
+    "synth tones+noise/INT8 + voicing gate": {
+      "rpa": 0.7236336286144075,
+      "rca": 0.8528330269095772,
+      "voicing_recall": 0.918101286979776,
+      "false_alarm": 0.0006669334400426837,
+      "rpa_low": 0.8232438606510566,
+      "rpa_mid": 0.8962188254223652,
+      "rpa_high": 0.37800687285223367,
+      "frames_voiced": 11966,
+      "frames_unvoiced": 7497
+    },
+    "synth tones+noise/INT8 + both rules": {
+      "rpa": 0.835199732575631,
+      "rca": 0.8528330269095772,
+      "voicing_recall": 0.918101286979776,
+      "false_alarm": 0.0006669334400426837,
+      "rpa_low": 0.82609937178755,
+      "rpa_mid": 0.9048672566371682,
+      "rpa_high": 0.7451317296678122,
+      "frames_voiced": 11966,
+      "frames_unvoiced": 7497
+    }
+  }
+}

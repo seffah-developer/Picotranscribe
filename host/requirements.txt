@@ -1,0 +1,10 @@
+pyserial>=3.5
+numpy
+scipy
+matplotlib
+soundfile
+librosa
+mir_eval
+# Optional desktop references (large installs):
+# crepe tensorflow
+# pesto-pitch torch torchaudio

@@ -1,0 +1,72 @@
+{
+  "args": {
+    "port": null,
+    "seconds": 20.0,
+    "settle": 3.0,
+    "freq": 440.0,
+    "level": 0.0,
+    "out": "results/power"
+  },
+  "runs": [
+    {
+      "name": "mode 0",
+      "mode": 0,
+      "tone": true,
+      "seconds": 20,
+      "mean_mW": 110.91523046092185,
+      "std_mW_1s": 0.25937424698685857,
+      "mean_mA": 22.004041416165666,
+      "mean_V": 5.04,
+      "timing": "timing mode=0 frames=2312 | mean us: pre=56 front=3576 nn_feat=0 nn_invoke=0 nn_decode=0 total=3633",
+      "energy_per_frame_mJ": 1.1091523046092184,
+      "extra_vs_mode1_uJ_per_frame": 23.55564909082375
+    },
+    {
+      "name": "mode 1",
+      "mode": 1,
+      "tone": true,
+      "seconds": 20,
+      "mean_mW": 108.55966555183947,
+      "std_mW_1s": 0.2107130750570538,
+      "mean_mA": 21.539458193979932,
+      "mean_V": 5.04,
+      "timing": "timing mode=1 frames=2340 | mean us: pre=56 front=1490 nn_feat=0 nn_invoke=0 nn_decode=0 total=1547",
+      "energy_per_frame_mJ": 1.0855966555183947,
+      "extra_vs_mode1_uJ_per_frame": 0.0
+    },
+    {
+      "name": "mode 2",
+      "mode": 2,
+      "tone": true,
+      "seconds": 20,
+      "mean_mW": 109.9198662207358,
+      "std_mW_1s": 0.23790754506740783,
+      "mean_mA": 21.80898327759197,
+      "mean_V": 5.040248829431438,
+      "timing": "timing mode=2 frames=2320 | mean us: pre=56 front=1487 nn_feat=96 nn_invoke=3624 nn_decode=182 total=5448",
+      "energy_per_frame_mJ": 1.099198662207358,
+      "extra_vs_mode1_uJ_per_frame": 13.602006688963257
+    },
+    {
+      "name": "mode 2 silence",
+      "mode": 2,
+      "tone": false,
+      "seconds": 20,
+      "mean_mW": 114.00013360053441,
+      "std_mW_1s": 0.3660601043544621,
+      "mean_mA": 22.595010020040082,
+      "mean_V": 5.045250501002004,
+      "timing": "timing mode=2 frames=2320 | mean us: pre=56 front=1487 nn_feat=95 nn_invoke=3625 nn_decode=181 total=5447",
+      "energy_per_frame_mJ": 1.140001336005344,
+      "extra_vs_mode1_uJ_per_frame": 54.40468048694939
+    }
+  ],
+  "info": [
+    "# PicoTranscribe milestone fw | fs=16000 hop=160 win=512 | f0 70-2200 Hz | yin_thr=0.15 gate=-60 dBFS",
+    "# mode=2 (nn) | nn=ok model=65664 B arena_used=6532 B params=50573 macs=140224",
+    "# clk_sys=150000000 Hz dac_fs=16000.000 Hz overruns=0",
+    "# oled=ok addr=0x3C | I2C devices on GP4/GP5: 0x3C 0x40",
+    "# ina219=ok (addr 0x40, shunt 0.100 ohm)"
+  ],
+  "time": "2026-12-04 02:18:53"
+}

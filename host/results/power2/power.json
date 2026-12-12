@@ -1,0 +1,136 @@
+{
+  "args": {
+    "port": null,
+    "seconds": 20.0,
+    "settle": 3.0,
+    "freq": 440.0,
+    "level": 0.0,
+    "out": "results/power2",
+    "lowpower": [
+      0,
+      1
+    ]
+  },
+  "runs": [
+    {
+      "name": "spin  mode 0",
+      "lowpower": 0,
+      "mode": 0,
+      "tone": true,
+      "seconds": 20,
+      "mean_mW": 111.81422845691382,
+      "std_mW_1s": 0.2920188350089758,
+      "mean_mA": 22.184321977287908,
+      "mean_V": 5.040249832999332,
+      "timing": "timing mode=0 frames=2319 | mean us: pre=57 front=3377 nn_feat=0 nn_invoke=0 nn_decode=0 total=3435",
+      "energy_per_frame_mJ": 1.1181422845691382,
+      "extra_vs_mode1_uJ_per_frame": 20.993120689539637
+    },
+    {
+      "name": "spin  mode 1",
+      "lowpower": 0,
+      "mode": 1,
+      "tone": true,
+      "seconds": 20,
+      "mean_mW": 109.71491638795986,
+      "std_mW_1s": 0.22863726730347242,
+      "mean_mA": 21.767458193979934,
+      "mean_V": 5.04,
+      "timing": "timing mode=1 frames=2341 | mean us: pre=57 front=1467 nn_feat=0 nn_invoke=0 nn_decode=0 total=1525",
+      "energy_per_frame_mJ": 1.0971491638795987,
+      "extra_vs_mode1_uJ_per_frame": 0.0
+    },
+    {
+      "name": "spin  mode 2",
+      "lowpower": 0,
+      "mode": 2,
+      "tone": true,
+      "seconds": 21,
+      "mean_mW": 110.78020369191597,
+      "std_mW_1s": 0.22172279479662452,
+      "mean_mA": 21.978898790579247,
+      "mean_V": 5.040141947803947,
+      "timing": "timing mode=2 frames=2300 | mean us: pre=57 front=1464 nn_feat=95 nn_invoke=3634 nn_decode=180 total=5433",
+      "energy_per_frame_mJ": 1.1078020369191597,
+      "extra_vs_mode1_uJ_per_frame": 10.652873039561115
+    },
+    {
+      "name": "spin  mode 2 silence",
+      "lowpower": 0,
+      "mode": 2,
+      "tone": false,
+      "seconds": 20,
+      "mean_mW": 105.37448229792918,
+      "std_mW_1s": 0.42293616539614926,
+      "mean_mA": 20.889432197728787,
+      "mean_V": 5.0440000000000005,
+      "timing": "timing mode=2 frames=4 | mean us: pre=57 front=1456 nn_feat=94 nn_invoke=3636 nn_decode=181 total=5428",
+      "energy_per_frame_mJ": 1.0537448229792918,
+      "extra_vs_mode1_uJ_per_frame": -43.404340900306835
+    },
+    {
+      "name": "sleep mode 0",
+      "lowpower": 1,
+      "mode": 0,
+      "tone": true,
+      "seconds": 20,
+      "mean_mW": 95.33292847503374,
+      "std_mW_1s": 0.4315958757912314,
+      "mean_mA": 18.918083670715248,
+      "mean_V": 5.039298920377869,
+      "timing": "timing mode=0 frames=2319 | mean us: pre=54 front=3206 nn_feat=0 nn_invoke=0 nn_decode=0 total=3261",
+      "energy_per_frame_mJ": 0.9533292847503374,
+      "extra_vs_mode1_uJ_per_frame": 39.789419885472626
+    },
+    {
+      "name": "sleep mode 1",
+      "lowpower": 1,
+      "mode": 1,
+      "tone": true,
+      "seconds": 20,
+      "mean_mW": 91.35398648648648,
+      "std_mW_1s": 0.2889204042638728,
+      "mean_mA": 18.13083783783784,
+      "mean_V": 5.0388993243243245,
+      "timing": "timing mode=1 frames=2340 | mean us: pre=54 front=1424 nn_feat=0 nn_invoke=0 nn_decode=0 total=1478",
+      "energy_per_frame_mJ": 0.9135398648648648,
+      "extra_vs_mode1_uJ_per_frame": 0.0
+    },
+    {
+      "name": "sleep mode 2",
+      "lowpower": 1,
+      "mode": 2,
+      "tone": true,
+      "seconds": 20,
+      "mean_mW": 97.1,
+      "std_mW_1s": 0.2898275349237887,
+      "mean_mA": 19.26601757944557,
+      "mean_V": 5.039799864773495,
+      "timing": "timing mode=2 frames=2320 | mean us: pre=54 front=1420 nn_feat=94 nn_invoke=3475 nn_decode=175 total=5221",
+      "energy_per_frame_mJ": 0.971,
+      "extra_vs_mode1_uJ_per_frame": 57.460135135135175
+    },
+    {
+      "name": "sleep mode 2 silence",
+      "lowpower": 1,
+      "mode": 2,
+      "tone": false,
+      "seconds": 20,
+      "mean_mW": 84.73238866396761,
+      "std_mW_1s": 0.3718534657630604,
+      "mean_mA": 16.806497975708503,
+      "mean_V": 5.041900134952766,
+      "timing": "timing mode=2 frames=3 | mean us: pre=58 front=1424 nn_feat=95 nn_invoke=3445 nn_decode=176 total=5200",
+      "energy_per_frame_mJ": 0.8473238866396762,
+      "extra_vs_mode1_uJ_per_frame": -66.21597822518865
+    }
+  ],
+  "info": [
+    "# PicoTranscribe milestone fw | fs=16000 hop=160 win=512 | f0 70-2200 Hz | yin_thr=0.15 gate=-60 dBFS",
+    "# mode=2 (nn) | nn=ok model=65664 B arena_used=6532 B params=50573 macs=140224",
+    "# clk_sys=150000000 Hz dac_fs=16000.000 Hz overruns=0 lowpower=1",
+    "# oled=ok addr=0x3C | I2C devices on GP4/GP5: 0x3C 0x40",
+    "# ina219=ok (addr 0x40, shunt 0.100 ohm)"
+  ],
+  "time": "2026-12-04 02:25:19"
+}
